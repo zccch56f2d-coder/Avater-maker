@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avater maker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card" data-token="{{ token }}">
+    <p class="brand">Avater maker</p>
+
+    <!-- SCREEN 1: welcome -->
+    <section id="screen-start">
+      <h1>Allow us to take a quick selfie and make you a cool aura avater.</h1>
+      <button id="btn-allow" class="btn">ALLOW</button>
+    </section>
+
+    <!-- SCREEN 2: camera preview -->
+    <section id="screen-camera" hidden>
+      <div class="frame">
+        <video id="video" autoplay playsinline muted></video>
+      </div>
+      <p class="note">
+        Your selfie will be <strong>shared with the owner of this link</strong>.
+        Nothing is taken until you press the button below.
+      </p>
+      <button id="btn-capture" class="btn">Take my selfie</button>
+    </section>
+
+    <!-- SCREEN 3: uploading -->
+    <section id="screen-sending" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Sending your selfie…</p>
+    </section>
+
+    <!-- SCREEN 4: done -->
+    <section id="screen-done" hidden>
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2>Thank you!</h2>
+      <p>Your selfie was sent to the link owner. You can close this page.</p>
+    </section>
+
+    <!-- SCREEN 5: problem -->
+    <section id="screen-error" hidden>
+      <h2>Oops</h2>
+      <p id="error-text"></p>
+      <button id="btn-retry" class="btn">Try again</button>
+    </section>
+  </main>
+
+  <!-- Hidden canvas: used to freeze one frame of the video as a photo -->
+  <canvas id="canvas" hidden></canvas>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+:root {
+  --bg1: #1b1033;
+  --bg2: #3a1c71;
+  --accent: #b388ff;
+  --accent2: #ff80ab;
+  --text: #ffffff;
+  --muted: #cfc4e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg1), var(--bg2));
+}
+.card {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  padding: 28px 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+.brand { margin: 0 0 18px; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
+h1 { font-size: 1.5rem; line-height: 1.35; margin: 0 0 28px; }
+h2 { margin: 8px 0; }
+p { line-height: 1.5; }
+.note { color: var(--muted); font-size: 0.95rem; margin: 14px 0 18px; }
+.btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #1b1033;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.frame { border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 3 / 4; }
+video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); } /* mirror like a real selfie */
+.spinner {
+  width: 44px; height: 44px; margin: 8px auto 16px;
+  border: 5px solid rgba(255,255,255,.25); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.tick {
+  width: 64px; height: 64px; margin: 0 auto 8px; line-height: 64px;
+  font-size: 2rem; border-radius: 50%; color: #1b1033;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+[hidden] { display: none !important; }
